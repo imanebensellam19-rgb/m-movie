@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E"
+    />
+    <title>MémoVie — Application de Logopédie</title>
+    <link rel="stylesheet" href="style/font.css" />
+    <link rel="stylesheet" href="style/style.css" />
+  </head>
+
+  <body>
+    <!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+    <div class="page active" id="page-login">
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="login-logo-icon">🌿</div>
+          <div>
+            <h1>MémoVie</h1>
+            <span>Application de Logopédie</span>
+          </div>
+        </div>
+        <h2 class="login-title">Bon retour 👋</h2>
+        <p class="login-sub">Connectez-vous pour commencer la séance</p>
+        <div class="role-select">
+          <button class="role-btn active" onclick="setRole(this)">
+            👩‍⚕️ Logopède
+          </button>
+          <button class="role-btn" onclick="setRole(this)">🧓 Patient</button>
+          <button class="role-btn" onclick="setRole(this)">👨‍👩‍👧 Famille</button>
+        </div>
+        <div class="form-group">
+          <label>Identifiant</label>
+          <input type="text" value="dr.martin@logocentre.be" id="lu" />
+        </div>
+        <div class="form-group">
+          <label>Mot de passe</label>
+          <input type="password" value="••••••••" />
+        </div>
+        <button class="btn-primary" onclick="goHome()">Se connecter →</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════ -->
+    <div class="page" id="page-home">
+      <nav id="nav-home">
+        <div class="nav-logo" onclick="showPage('home')">
+          <div class="nav-logo-icon">🌿</div>
+          MémoVie
+        </div>
+        <div class="nav-links">
+          <button class="nav-link active" onclick="showPage('home')">
+            🏠 Accueil
+          </button>
+          <button class="nav-link" onclick="showPage('messages')">
+            💌 Messages
+            <span id="unread-dot" class="unread-dot" style="display: none"
+              >3</span
+            >
+          </button>
+          <button class="nav-link" onclick="showPage('profile')">
+            👤 Profil
+          </button>
+          <button class="nav-link" onclick="showPage('progress')">
+            📈 Progrès
+          </button>
+          <button class="nav-link" onclick="showPage('settings')">
+            ⚙️ Réglages
+          </button>
+        </div>
+        <div class="nav-right">
+          <button class="parl-btn" id="pb-home" onclick="toggleSpeech()">
+            🔇 Lire à voix haute
+          </button>
+          <div class="nav-patient">🧓 Mme Dupont, 78 ans</div>
+          <div class="avatar" onclick="showPage('profile')">MD</div>
+        </div>
+      </nav>
+      <main>
+        <div class="home-hero">
+          <div class="hero-text">
+            <h2>Séance du mardi 10 mars 2026</h2>
+            <p>
+              Bonjour Dr. Martin ! Mme Dupont a complété 4 activités lors de la
+              dernière séance. Bonne progression en mémoire épisodique !
+            </p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="val">12</span><span class="lbl">Séances</span>
+            </div>
+            <div class="stat-chip">
+              <span class="val">74%</span><span class="lbl">Progrès</span>
+            </div>
+            <div class="stat-chip">
+              <span class="val" id="games-done">0</span
+              ><span class="lbl">Activités</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MÉMOIRE ÉPISODIQUE -->
+        <div class="category-block">
+          <div class="section-header">
+            <div class="section-title">
+              <h3>🧠 Souvenirs &amp; Mémoire du passé</h3>
+              <span
+                class="cat-badge"
+                style="background: #e8f2ea; color: #6b8f71"
+                >4 activités</span
+              >
+            </div>
+          </div>
+          <div class="games-grid">
+            <div
+              class="game-card"
+              style="--cc: #6b8f71"
+              onclick="startGame('souvenirs')"
+            >
+              <div class="game-icon" style="background: #e8f2ea">🖼️</div>
+              <div class="game-title">Images d'évocation</div>
+              <div class="game-desc">
+                Questions pour la famille autour de souvenirs
+              </div>
+              <span class="game-tag" style="background: #e8f2ea; color: #6b8f71"
+                >Famille</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #6b8f71"
+              onclick="startGame('histoire')"
+            >
+              <div class="game-icon" style="background: #e8f2ea">📰</div>
+              <div class="game-title">Faits historiques</div>
+              <div class="game-desc">
+                Reconnaître des événements marquants de votre époque
+              </div>
+              <span class="game-tag" style="background: #e8f2ea; color: #6b8f71"
+                >Histoire</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #6b8f71"
+              onclick="startGame('personnalites')"
+            >
+              <div class="game-icon" style="background: #e8f2ea">⭐</div>
+              <div class="game-title">Visages connus</div>
+              <div class="game-desc">
+                Reconnaissez des artistes, chanteurs et célébrités de votre
+                époque. Des indices progressifs si besoin.
+              </div>
+              <span class="game-tag" style="background: #e8f2ea; color: #6b8f71"
+                >Identité</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #6b8f71"
+              onclick="startGame('blindtest')"
+            >
+              <div class="game-icon" style="background: #e8f2ea">🎵</div>
+              <div class="game-title">Blind test musical</div>
+              <div class="game-desc">Identifier des chansons par décennie</div>
+              <span class="game-tag" style="background: #e8f2ea; color: #6b8f71"
+                >Musique</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- MÉMOIRE COURT TERME -->
+        <div class="category-block">
+          <div class="section-header">
+            <div class="section-title">
+              <h3>👁️ Retenir ce qu'on voit</h3>
+              <span
+                class="cat-badge"
+                style="background: #e3edf5; color: #5b7fa6"
+                >4 activités</span
+              >
+            </div>
+          </div>
+          <div class="games-grid">
+            <div
+              class="game-card"
+              style="--cc: #5b7fa6"
+              onclick="startGame('simon')"
+            >
+              <div class="game-icon" style="background: #e3edf5">🔵</div>
+              <div class="game-title">Simon</div>
+              <div class="game-desc">
+                Reproduire une séquence de couleurs et sons
+              </div>
+              <span class="game-tag" style="background: #e3edf5; color: #5b7fa6"
+                >Séquence</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #5b7fa6"
+              onclick="startGame('empan')"
+            >
+              <div class="game-icon" style="background: #e3edf5">🔍</div>
+              <div class="game-title">Empan visuel</div>
+              <div class="game-desc">Mémoriser des images thématiques</div>
+              <span class="game-tag" style="background: #e3edf5; color: #5b7fa6"
+                >Pointage</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #5b7fa6"
+              onclick="startGame('change')"
+            >
+              <div class="game-icon" style="background: #e3edf5">👁️</div>
+              <div class="game-title">Qu'est-ce qui a changé ?</div>
+              <div class="game-desc">
+                Trouver l'élément disparu entre 2 images
+              </div>
+              <span class="game-tag" style="background: #e3edf5; color: #5b7fa6"
+                >Observation</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #5b7fa6"
+              onclick="startGame('liste')"
+            >
+              <div class="game-icon" style="background: #e3edf5">📋</div>
+              <div class="game-title">Liste à retenir</div>
+              <div class="game-desc">Mémoriser puis retrouver des éléments</div>
+              <span class="game-tag" style="background: #e3edf5; color: #5b7fa6"
+                >Rappel</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- MÉMOIRE DE TRAVAIL -->
+        <div class="category-block">
+          <div class="section-header">
+            <div class="section-title">
+              <h3>🔄 Réflexion &amp; Concentration</h3>
+              <span
+                class="cat-badge"
+                style="background: #f0e8f5; color: #9b6ea8"
+                >3 activités</span
+              >
+            </div>
+          </div>
+          <div class="games-grid">
+            <div
+              class="game-card"
+              style="--cc: #9b6ea8"
+              onclick="startGame('symboles')"
+            >
+              <div class="game-icon" style="background: #f0e8f5">🔄</div>
+              <div class="game-title">Suite de symboles à l'envers</div>
+              <div class="game-desc">
+                Reproduire une séquence en ordre inverse
+              </div>
+              <span class="game-tag" style="background: #f0e8f5; color: #9b6ea8"
+                >Inversion</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #9b6ea8"
+              onclick="startGame('epeler')"
+            >
+              <div class="game-icon" style="background: #f0e8f5">🔤</div>
+              <div class="game-title">Épeler à l'envers</div>
+              <div class="game-desc">
+                Désigner les lettres d'un mot en sens inverse
+              </div>
+              <span class="game-tag" style="background: #f0e8f5; color: #9b6ea8"
+                >Oral/Écrit</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #9b6ea8"
+              onclick="startGame('rappel')"
+            >
+              <div class="game-icon" style="background: #f0e8f5">⏱️</div>
+              <div class="game-title">Rappel sériel + interférence</div>
+              <div class="game-desc">Mémoriser avec une tâche distractrice</div>
+              <span class="game-tag" style="background: #f0e8f5; color: #9b6ea8"
+                >Dual-task</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- SÉMANTIQUE -->
+        <div class="category-block">
+          <div class="section-header">
+            <div class="section-title">
+              <h3>💬 Mots &amp; Vocabulaire</h3>
+              <span
+                class="cat-badge"
+                style="background: #faede4; color: #c47d5a"
+                >5 activités</span
+              >
+            </div>
+          </div>
+          <div class="games-grid">
+            <div
+              class="game-card"
+              style="--cc: #c47d5a"
+              onclick="startGame('devinette')"
+            >
+              <div class="game-icon" style="background: #faede4">🎯</div>
+              <div class="game-title">Devinette d'objet</div>
+              <div class="game-desc">
+                Deviner l'objet à partir de sa description
+              </div>
+              <span class="game-tag" style="background: #faede4; color: #c47d5a"
+                >Description</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #c47d5a"
+              onclick="startGame('evocation')"
+            >
+              <div class="game-icon" style="background: #faede4">💭</div>
+              <div class="game-title">Évocation libre</div>
+              <div class="game-desc">Citer des éléments d'une catégorie</div>
+              <span class="game-tag" style="background: #faede4; color: #c47d5a"
+                >Fluence</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #c47d5a"
+              onclick="startGame('intrus')"
+            >
+              <div class="game-icon" style="background: #faede4">🚫</div>
+              <div class="game-title">Trouver l'intrus</div>
+              <div class="game-desc">
+                Identifier l'élément qui n'appartient pas
+              </div>
+              <span class="game-tag" style="background: #faede4; color: #c47d5a"
+                >Catégorie</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #c47d5a"
+              onclick="startGame('categorisation')"
+            >
+              <div class="game-icon" style="background: #faede4">🗂️</div>
+              <div class="game-title">Catégorisation</div>
+              <div class="game-desc">
+                Classer des éléments dans leurs catégories
+              </div>
+              <span class="game-tag" style="background: #faede4; color: #c47d5a"
+                >Tri</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #c47d5a"
+              onclick="startGame('memory')"
+            >
+              <div class="game-icon" style="background: #faede4">🔗</div>
+              <div class="game-title">Memory association</div>
+              <div class="game-desc">Relier mots et images correspondantes</div>
+              <span class="game-tag" style="background: #faede4; color: #c47d5a"
+                >Association</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ACCÈS LEXICAL -->
+        <div class="category-block">
+          <div class="section-header">
+            <div class="section-title">
+              <h3>🏷️ Trouver les mots</h3>
+              <span
+                class="cat-badge"
+                style="background: #e4f2ec; color: #5b8a6e"
+                >3 activités</span
+              >
+            </div>
+          </div>
+          <div class="games-grid">
+            <div
+              class="game-card"
+              style="--cc: #5b8a6e"
+              onclick="startGame('denomination')"
+            >
+              <div class="game-icon" style="background: #e4f2ec">🏷️</div>
+              <div class="game-title">Dénomination d'images</div>
+              <div class="game-desc">
+                Nommer les images avec lettres-indices
+              </div>
+              <span class="game-tag" style="background: #e4f2ec; color: #5b8a6e"
+                >Aide graduée</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #5b8a6e"
+              onclick="startGame('fluence')"
+            >
+              <div class="game-icon" style="background: #e4f2ec">🔠</div>
+              <div class="game-title">Fluence phonémique</div>
+              <div class="game-desc">
+                Trouver des mots commençant par une lettre
+              </div>
+              <span class="game-tag" style="background: #e4f2ec; color: #5b8a6e"
+                >Temps limité</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #5b8a6e"
+              onclick="startGame('contraires')"
+            >
+              <div class="game-icon" style="background: #e4f2ec">↔️</div>
+              <div class="game-title">Trouver les contraires</div>
+              <div class="game-desc">Donner l'antonyme de mots proposés</div>
+              <span class="game-tag" style="background: #e4f2ec; color: #5b8a6e"
+                >Antonymes</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- DISCOURS -->
+        <div class="category-block">
+          <div class="section-header">
+            <div class="section-title">
+              <h3>📖 Raconter &amp; S'exprimer</h3>
+              <span
+                class="cat-badge"
+                style="background: #eeebf5; color: #7a6ea8"
+                >3 activités</span
+              >
+            </div>
+          </div>
+          <div class="games-grid">
+            <div
+              class="game-card"
+              style="--cc: #7a6ea8"
+              onclick="startGame('completion')"
+            >
+              <div class="game-icon" style="background: #eeebf5">✍️</div>
+              <div class="game-title">Complétion de récit</div>
+              <div class="game-desc">
+                Continuer une histoire à partir d'une image
+              </div>
+              <span class="game-tag" style="background: #eeebf5; color: #7a6ea8"
+                >Oral/Écrit</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #7a6ea8"
+              onclick="startGame('sequence')"
+            >
+              <div class="game-icon" style="background: #eeebf5">📖</div>
+              <div class="game-title">Séquence d'images</div>
+              <div class="game-desc">Remettre une histoire dans l'ordre</div>
+              <span class="game-tag" style="background: #eeebf5; color: #7a6ea8"
+                >Récit</span
+              >
+            </div>
+            <div
+              class="game-card"
+              style="--cc: #7a6ea8"
+              onclick="startGame('description')"
+            >
+              <div class="game-icon" style="background: #eeebf5">🖼️</div>
+              <div class="game-title">Décrire une image</div>
+              <div class="game-desc">
+                Observer et décrire une scène en détail
+              </div>
+              <span class="game-tag" style="background: #eeebf5; color: #7a6ea8"
+                >Description</span
+              >
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     PROFILE PAGE
+══════════════════════════════════════ -->
+    <div class="page" id="page-profile">
+      <nav>
+        <div class="nav-logo" onclick="showPage('home')">
+          <div class="nav-logo-icon">🌿</div>
+          MémoVie
+        </div>
+        <div class="nav-links">
+          <button class="nav-link" onclick="showPage('home')">
+            🏠 Accueil
+          </button>
+          <button class="nav-link" onclick="showPage('messages')">
+            💌 Messages
+          </button>
+          <button class="nav-link active">👤 Profil</button>
+          <button class="nav-link" onclick="showPage('progress')">
+            📈 Progrès
+          </button>
+          <button class="nav-link" onclick="showPage('settings')">
+            ⚙️ Réglages
+          </button>
+        </div>
+        <div class="nav-right">
+          <button class="parl-btn" id="pb-profile" onclick="toggleSpeech()">
+            🔇 Lire à voix haute
+          </button>
+          <div class="nav-patient">🧓 Mme Dupont, 78 ans</div>
+          <div class="avatar">MD</div>
+        </div>
+      </nav>
+      <main>
+        <div class="profile-header">
+          <div class="profile-photo-wrap">
+            <div
+              class="profile-avatar-big"
+              id="prof-avatar"
+              onclick="document.getElementById('photo-inp').click()"
+            >
+              MD
+            </div>
+            <div
+              class="photo-cam-btn"
+              onclick="document.getElementById('photo-inp').click()"
+            >
+              📷
+            </div>
+            <input
+              type="file"
+              id="photo-inp"
+              accept="image/*"
+              style="display: none"
+              onchange="uploadPhoto(event)"
+            />
+          </div>
+          <div class="profile-info">
+            <h2>Marie-Thérèse Dupont</h2>
+            <p>📅 Née le 14 juin 1946 — 78 ans</p>
+            <p>🏠 Maison de Repos Les Tilleuls, Bruxelles</p>
+            <p>👩‍⚕️ Dr. Sophie Martin, Logopède</p>
+            <div class="profile-tags">
+              <span class="profile-tag">Alzheimer léger</span>
+              <span
+                class="profile-tag"
+                style="background: #e3edf5; color: #5b7fa6"
+                >Malentendante gauche</span
+              >
+              <span
+                class="profile-tag"
+                style="background: #faede4; color: #c47d5a"
+                >Ancienne couturière</span
+              >
+              <span
+                class="profile-tag"
+                style="background: #f0e8f5; color: #9b6ea8"
+                >Musique 60–70</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-grid">
+          <div class="progress-card">
+            <h4>Progression globale</h4>
+            <div class="big-number" id="prof-pct">74%</div>
+            <div class="big-sub">des activités complétées ce mois</div>
+            <div style="margin-top: 16px">
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-label">
+                  <span>Mémoire épisodique</span><span>85%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 85%"></div>
+                </div>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-label">
+                  <span>Mémoire à court terme</span><span>68%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill blue" style="width: 68%"></div>
+                </div>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-label">
+                  <span>Mémoire de travail</span><span>52%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill purple" style="width: 52%"></div>
+                </div>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-label">
+                  <span>Fonctions langagières</span><span>71%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill warm" style="width: 71%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="progress-card">
+            <h4>Statistiques séances</h4>
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+            >
+              <div>
+                <div class="big-number" style="font-size: 38px">12</div>
+                <div class="big-sub">Séances</div>
+              </div>
+              <div>
+                <div class="big-number" style="font-size: 38px" id="prof-total">
+                  48
+                </div>
+                <div class="big-sub">Activités</div>
+              </div>
+              <div>
+                <div class="big-number" style="font-size: 38px">22'</div>
+                <div class="big-sub">Durée moy.</div>
+              </div>
+              <div>
+                <div class="big-number" style="font-size: 38px">4.2</div>
+                <div class="big-sub">activités/séance</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="activity-list">
+          <h4>Activités récentes</h4>
+          <div id="activity-log">
+            <div class="activity-item">
+              <div class="activity-dot" style="background: #e8f2ea">🎵</div>
+              <div class="activity-text">
+                <div class="at">Blind test par décennie</div>
+                <div class="as">28 fév. 2026 — Mémoire épisodique</div>
+              </div>
+              <div class="activity-score">9/10</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background: #e3edf5">👁️</div>
+              <div class="activity-text">
+                <div class="at">Qu'est-ce qui a changé ?</div>
+                <div class="as">28 fév. 2026 — Mémoire à court terme</div>
+              </div>
+              <div class="activity-score">7/10</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background: #faede4">💭</div>
+              <div class="activity-text">
+                <div class="at">Évocation libre</div>
+                <div class="as">25 fév. 2026 — Système sémantique</div>
+              </div>
+              <div class="activity-score">8/10</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     PROGRESS PAGE
+══════════════════════════════════════ -->
+    <div class="page" id="page-progress">
+      <nav>
+        <div class="nav-logo" onclick="showPage('home')">
+          <div class="nav-logo-icon">🌿</div>
+          MémoVie
+        </div>
+        <div class="nav-links">
+          <button class="nav-link" onclick="showPage('home')">
+            🏠 Accueil
+          </button>
+          <button class="nav-link" onclick="showPage('messages')">
+            💌 Messages
+          </button>
+          <button class="nav-link" onclick="showPage('profile')">
+            👤 Profil
+          </button>
+          <button class="nav-link active">📈 Progrès</button>
+          <button class="nav-link" onclick="showPage('settings')">
+            ⚙️ Réglages
+          </button>
+        </div>
+        <div class="nav-right">
+          <button class="parl-btn" id="pb-progress" onclick="toggleSpeech()">
+            🔇 Lire à voix haute
+          </button>
+          <div class="nav-patient">👩‍⚕️ Dr. Sophie Martin</div>
+          <div class="avatar" style="background: var(--deep)">SM</div>
+        </div>
+      </nav>
+      <main style="padding: 32px 36px 70px">
+        <div
+          style="
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+          "
+        >
+          <div>
+            <h2
+              style="
+                font-family: &quot;Playfair Display&quot;, serif;
+                font-size: 28px;
+                color: var(--deep);
+              "
+            >
+              📈 Progrès de Marie-Thérèse
+            </h2>
+            <p style="color: var(--muted); font-size: 15px; margin-top: 5px">
+              Suivi hebdomadaire — Vue professionnelle logopède
+            </p>
+          </div>
+          <button
+            onclick="alert('Rapport PDF généré et envoyé à Dr. Martin ✓')"
+            style="
+              padding: 12px 22px;
+              background: var(--sage);
+              border: none;
+              border-radius: 11px;
+              color: #fff;
+              font-family: &quot;Nunito&quot;, sans-serif;
+              font-size: 14px;
+              font-weight: 700;
+              cursor: pointer;
+            "
+          >
+            📥 Exporter rapport
+          </button>
+        </div>
+
+        <div class="prog-card" style="margin-bottom: 20px">
+          <h4>Activités réalisées — 8 dernières semaines</h4>
+          <div class="week-chart" id="prog-chart"></div>
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              flex-wrap: wrap;
+              margin-top: 10px;
+              align-items: center;
+            "
+          >
+            <span class="trend-up">↑ +12% vs semaine précédente</span>
+            <span style="font-size: 13px; color: var(--muted)"
+              >Cette semaine :
+              <strong style="color: var(--deep)">6 activités</strong></span
+            >
+          </div>
+        </div>
+
+        <div class="prog-grid">
+          <div class="prog-card">
+            <h4>Progression par domaine cognitif</h4>
+            <div id="prog-domains"></div>
+          </div>
+          <div class="prog-card">
+            <h4>Scores hebdomadaires</h4>
+            <table class="ses-table">
+              <thead>
+                <tr>
+                  <th>Domaine</th>
+                  <th>S. passée</th>
+                  <th>Cette sem.</th>
+                  <th>Tendance</th>
+                </tr>
+              </thead>
+              <tbody id="prog-scores"></tbody>
+            </table>
+          </div>
+          <div class="prog-card" style="grid-column: 1/-1">
+            <h4>Séances détaillées récentes</h4>
+            <table class="ses-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Activité</th>
+                  <th>Domaine</th>
+                  <th>Score</th>
+                  <th>Niveau</th>
+                  <th>Durée</th>
+                </tr>
+              </thead>
+              <tbody id="prog-sessions"></tbody>
+            </table>
+          </div>
+          <div class="prog-card" style="grid-column: 1/-1">
+            <h4>Notes cliniques</h4>
+            <textarea
+              id="prog-notes"
+              style="
+                width: 100%;
+                height: 130px;
+                padding: 15px;
+                border: 2px solid #e8f2ea;
+                border-radius: 13px;
+                font-family: &quot;Nunito&quot;, sans-serif;
+                font-size: 15px;
+                resize: vertical;
+                outline: none;
+                color: var(--deep);
+                line-height: 1.6;
+              "
+              onfocus="this.style.borderColor = 'var(--sage)'"
+              onblur="this.style.borderColor = '#E8F2EA'"
+            >
+Séance du 10 mars 2026 — Mme Dupont montre d'excellents résultats en mémoire épisodique, particulièrement sur les souvenirs musicaux. La mémoire de travail reste plus difficile mais on note une progression nette sur l'empan visuel (+2 points). Recommande de continuer la catégorisation au niveau intermédiaire.</textarea
+            >
+            <button
+              onclick="alert('Notes sauvegardées ✓')"
+              style="
+                margin-top: 13px;
+                padding: 12px 24px;
+                background: var(--sage);
+                border: none;
+                border-radius: 11px;
+                color: #fff;
+                font-family: &quot;Nunito&quot;, sans-serif;
+                font-size: 14px;
+                font-weight: 700;
+                cursor: pointer;
+              "
+            >
+              💾 Sauvegarder
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     MESSAGES PAGE
+══════════════════════════════════════ -->
+    <div class="page" id="page-messages">
+      <nav>
+        <div class="nav-logo" onclick="showPage('home')">
+          <div class="nav-logo-icon">🌿</div>
+          MémoVie
+        </div>
+        <div class="nav-links">
+          <button class="nav-link" onclick="showPage('home')">
+            🏠 Accueil
+          </button>
+          <button class="nav-link active">💌 Messages</button>
+          <button class="nav-link" onclick="showPage('profile')">
+            👤 Profil
+          </button>
+          <button class="nav-link" onclick="showPage('progress')">
+            📈 Progrès
+          </button>
+          <button class="nav-link" onclick="showPage('settings')">
+            ⚙️ Réglages
+          </button>
+        </div>
+        <div class="nav-right">
+          <button class="parl-btn" id="pb-messages" onclick="toggleSpeech()">
+            🔇 Lire à voix haute
+          </button>
+          <div class="nav-patient">🧓 Mme Dupont, 78 ans</div>
+          <div class="avatar" onclick="showPage('profile')">MD</div>
+        </div>
+      </nav>
+      <main>
+        <div style="margin-bottom: 28px">
+          <h2
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-size: 30px;
+              color: var(--deep);
+            "
+          >
+            💌 Messages de ma famille
+          </h2>
+          <p style="color: var(--muted); font-size: 16px; margin-top: 7px">
+            Vos proches peuvent vous envoyer de petits mots de tendresse ici
+          </p>
+        </div>
+        <div class="msg-grid">
+          <div class="msg-panel">
+            <h3>📬 Messages reçus</h3>
+            <div class="msg-list" id="msg-list">
+              <div class="msg-bubble">
+                <div class="msg-sender">💚 Sophie (fille)</div>
+                <div class="msg-text">
+                  🌸 Bonjour Maman ! On pense fort à toi. Les enfants
+                  t'embrassent très fort. On vient dimanche !
+                </div>
+                <div class="msg-time">Aujourd'hui, 09h14</div>
+              </div>
+              <div class="msg-bubble">
+                <div class="msg-sender">💙 Pierre (fils)</div>
+                <div class="msg-text">
+                  ☀️ Coucou Maman ! Le Dr Martin m'a dit que tu faisais de super
+                  progrès — bravo !
+                </div>
+                <div class="msg-time">Hier, 18h30</div>
+              </div>
+              <div class="msg-bubble">
+                <div class="msg-sender">💛 Lucie (petite-fille)</div>
+                <div class="msg-text">
+                  🎨 Mamie ! J'ai fait un dessin pour toi. Je te l'apporte
+                  dimanche. Gros bisous !
+                </div>
+                <div class="msg-time">Lundi, 16h45</div>
+              </div>
+            </div>
+          </div>
+          <div class="msg-panel">
+            <h3>✉️ Envoyer un message</h3>
+            <div class="msg-form">
+              <label>De la part de</label>
+              <select id="msg-from">
+                <option>Sophie (fille)</option>
+                <option>Pierre (fils)</option>
+                <option>Lucie (petite-fille)</option>
+                <option>Dr. Martin (logopède)</option>
+                <option>Autre proche</option>
+              </select>
+              <label>Ajoutez un emoji 😊</label>
+              <div class="emoji-row" id="emoji-row">
+                <button class="emoji-pick" onclick="selEmoji(this, '❤️')">
+                  ❤️
+                </button>
+                <button class="emoji-pick" onclick="selEmoji(this, '🌸')">
+                  🌸
+                </button>
+                <button class="emoji-pick" onclick="selEmoji(this, '☀️')">
+                  ☀️
+                </button>
+                <button class="emoji-pick" onclick="selEmoji(this, '🎂')">
+                  🎂
+                </button>
+                <button class="emoji-pick" onclick="selEmoji(this, '🌹')">
+                  🌹
+                </button>
+                <button class="emoji-pick" onclick="selEmoji(this, '🎵')">
+                  🎵
+                </button>
+                <button class="emoji-pick" onclick="selEmoji(this, '🤗')">
+                  🤗
+                </button>
+                <button class="emoji-pick" onclick="selEmoji(this, '⭐')">
+                  ⭐
+                </button>
+              </div>
+              <label>Votre message</label>
+              <textarea
+                id="msg-text"
+                placeholder="Écrivez votre message ici…"
+              ></textarea>
+              <button class="send-btn" onclick="sendMsg()">💌 Envoyer</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     SETTINGS PAGE
+══════════════════════════════════════ -->
+    <div class="page" id="page-settings">
+      <nav>
+        <div class="nav-logo" onclick="showPage('home')">
+          <div class="nav-logo-icon">🌿</div>
+          MémoVie
+        </div>
+        <div class="nav-links">
+          <button class="nav-link" onclick="showPage('home')">
+            🏠 Accueil
+          </button>
+          <button class="nav-link" onclick="showPage('messages')">
+            💌 Messages
+          </button>
+          <button class="nav-link" onclick="showPage('profile')">
+            👤 Profil
+          </button>
+          <button class="nav-link" onclick="showPage('progress')">
+            📈 Progrès
+          </button>
+          <button class="nav-link active">⚙️ Réglages</button>
+        </div>
+        <div class="nav-right">
+          <button class="parl-btn" id="pb-settings" onclick="toggleSpeech()">
+            🔇 Lire à voix haute
+          </button>
+          <div class="nav-patient">🧓 Mme Dupont, 78 ans</div>
+          <div class="avatar">MD</div>
+        </div>
+      </nav>
+      <main>
+        <div style="margin-bottom: 10px">
+          <h2
+            style="
+              font-family: &quot;Playfair Display&quot;, serif;
+              font-size: 30px;
+              color: var(--deep);
+            "
+          >
+            ⚙️ Réglages &amp; Personnalisation
+          </h2>
+        </div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>🎨 Couleur de l'application</h3>
+            <p
+              style="font-size: 15px; color: var(--muted); margin-bottom: 18px"
+            >
+              Choisissez la couleur que vous préférez
+            </p>
+            <div class="color-grid">
+              <div
+                class="color-swatch active"
+                style="background: #6b8f71"
+                onclick="setTheme('', this)"
+                title="Vert nature"
+              >
+                ✓
+              </div>
+              <div
+                class="color-swatch"
+                style="background: #4a7fa8"
+                onclick="setTheme('bleu', this)"
+                title="Bleu ciel"
+              ></div>
+              <div
+                class="color-swatch"
+                style="background: #b06080"
+                onclick="setTheme('rose', this)"
+                title="Rose doux"
+              ></div>
+              <div
+                class="color-swatch"
+                style="background: #7b5ea7"
+                onclick="setTheme('violet', this)"
+                title="Violet lilas"
+              ></div>
+              <div
+                class="color-swatch"
+                style="background: #c47d3a"
+                onclick="setTheme('orange', this)"
+                title="Orange chaud"
+              ></div>
+            </div>
+            <p style="font-size: 13px; color: var(--muted)">
+              Vert · Bleu · Rose · Violet · Orange
+            </p>
+          </div>
+          <div class="settings-card">
+            <h3>🔤 Taille du texte</h3>
+            <p
+              style="
+                font-size: 0.8rem;
+                color: var(--muted);
+                margin-bottom: 16px;
+              "
+            >
+              Ajustez pour mieux lire
+            </p>
+            <div class="fs-row">
+              <button class="fs-btn" onclick="changeFontSize(-2)">A−</button>
+              <div class="fs-preview" id="fs-prev">Bonjour !</div>
+              <button class="fs-btn" onclick="changeFontSize(2)">A+</button>
+            </div>
+            <p
+              style="
+                font-size: 13px;
+                color: var(--muted);
+                margin-top: 12px;
+                text-align: center;
+              "
+              id="fs-lbl"
+            >
+              Taille : 18px
+            </p>
+          </div>
+          <div class="settings-card" style="grid-column: 1/-1">
+            <h3>👤 Informations du résident</h3>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 18px;
+                margin-top: 10px;
+              "
+            >
+              <div>
+                <label
+                  style="
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--muted);
+                    display: block;
+                    margin-bottom: 8px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                  "
+                  >Prénom &amp; Nom</label
+                >
+                <input
+                  type="text"
+                  value="Marie-Thérèse Dupont"
+                  style="
+                    width: 100%;
+                    padding: 14px 17px;
+                    border: 2px solid var(--sage-p);
+                    border-radius: var(--radius-sm);
+                    font-family: &quot;Nunito&quot;, sans-serif;
+                    font-size: 15px;
+                    outline: none;
+                  "
+                  onfocus="this.style.borderColor = 'var(--sage)'"
+                  onblur="this.style.borderColor = 'var(--sage-p)'"
+                />
+              </div>
+              <div>
+                <label
+                  style="
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--muted);
+                    display: block;
+                    margin-bottom: 8px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                  "
+                  >Date de naissance</label
+                >
+                <input
+                  type="date"
+                  value="1946-06-14"
+                  style="
+                    width: 100%;
+                    padding: 14px 17px;
+                    border: 2px solid var(--sage-p);
+                    border-radius: var(--radius-sm);
+                    font-family: &quot;Nunito&quot;, sans-serif;
+                    font-size: 15px;
+                    outline: none;
+                  "
+                  onfocus="this.style.borderColor = 'var(--sage)'"
+                  onblur="this.style.borderColor = 'var(--sage-p)'"
+                />
+              </div>
+              <div>
+                <label
+                  style="
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--muted);
+                    display: block;
+                    margin-bottom: 8px;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                  "
+                  >Niveau de difficulté</label
+                >
+                <select
+                  style="
+                    width: 100%;
+                    padding: 14px 17px;
+                    border: 2px solid var(--sage-p);
+                    border-radius: var(--radius-sm);
+                    font-family: &quot;Nunito&quot;, sans-serif;
+                    font-size: 15px;
+                    outline: none;
+                    background: #fff;
+                  "
+                >
+                  <option>Niveau 1 — Débutant</option>
+                  <option selected>Niveau 2 — Intermédiaire</option>
+                  <option>Niveau 3 — Avancé</option>
+                </select>
+              </div>
+            </div>
+            <button
+              onclick="alert('Informations sauvegardées ✓')"
+              style="
+                margin-top: 22px;
+                padding: 14px 30px;
+                background: var(--sage);
+                border: none;
+                border-radius: var(--radius-sm);
+                color: #fff;
+                font-family: &quot;Nunito&quot;, sans-serif;
+                font-size: 16px;
+                font-weight: 700;
+                cursor: pointer;
+              "
+            >
+              💾 Sauvegarder
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     GAME SCREEN
+══════════════════════════════════════ -->
+    <div class="page" id="page-game">
+      <nav>
+        <div class="nav-logo" onclick="showPage('home')">
+          <div class="nav-logo-icon">🌿</div>
+          MémoVie
+        </div>
+        <div class="nav-links">
+          <button class="nav-link" onclick="showPage('home')">
+            🏠 Accueil
+          </button>
+          <button class="nav-link" onclick="showPage('messages')">
+            💌 Messages
+          </button>
+          <button class="nav-link" onclick="showPage('profile')">
+            👤 Profil
+          </button>
+        </div>
+        <div class="nav-right">
+          <button class="parl-btn" id="pb-game" onclick="toggleSpeech()">
+            🔇 Lire à voix haute
+          </button>
+          <div class="nav-patient">🧓 Mme Dupont, 78 ans</div>
+          <div class="avatar">MD</div>
+        </div>
+      </nav>
+      <main>
+        <div class="game-header">
+          <button class="back-btn" onclick="showPage('home')">← Retour</button>
+          <div class="game-header-info">
+            <h2 id="game-title">Activité</h2>
+            <p id="game-subtitle">Description</p>
+          </div>
+          <div class="score-bar">
+            <div class="score-pill">✅ <span id="score-val">0</span></div>
+            <div class="score-pill">📋 <span id="q-val">1</span>/10</div>
+          </div>
+        </div>
+        <div class="game-area" id="game-area"><!-- injected by JS --></div>
+        <div id="mini-player" class="mini-player hidden"></div>
+      </main>
+    </div>
+
+    <script src="scripts/scroll.js" defer></script>
+    <script src="scripts/main.js" defer></script>
+  </body>
+</html>
